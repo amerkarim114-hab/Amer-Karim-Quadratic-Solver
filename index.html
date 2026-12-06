@@ -87,6 +87,8 @@ function table(el, pairs){
 }
 function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
 
+function sg(v){ return (v < 0 ? '− ' : '+ ') + fmt(Math.abs(v)); }
+function eq(a, b, c){ var lead = a === 1 ? '' : (a === -1 ? '−' : fmt(a)); return lead + 'x² ' + sg(b) + 'x ' + sg(c); }
 var OPS = {'>':'>', '>=':'≥', '<':'<', '<=':'≤'};
 $('btnSolve').onclick = function(){
   var a = num('qa'), b = num('qb'), c = num('qc');
@@ -107,14 +109,14 @@ $('btnIneq').onclick = function(){
   var a = num('ia'), b = num('ib'), c = num('ic'), op = $('iop').value;
   var r = QuadLib.inequality(a, b, c, op);
   if (!r.ok) { fail($('outIneq'), r.reason); return; }
-  table($('outIneq'), [['Inequality', fmt(a) + 'x² + ' + fmt(b) + 'x + ' + fmt(c) + ' ' + OPS[op] + ' 0'], ['Solution set', r.text]]);
+  table($('outIneq'), [['Inequality', eq(a, b, c) + ' ' + OPS[op] + ' 0'], ['Solution set', r.text]]);
 };
 $('btnBuild').onclick = function(){
   var r1 = num('r1'), r2 = num('r2'), a = num('ra');
   var f = QuadLib.fromRoots(r1, r2, a);
   if (!f) { fail($('outBuild'), 'Enter both roots as numbers.'); return; }
   var back = QuadLib.solve(f.a, f.b, f.c);
-  table($('outBuild'), [['Equation', fmt(f.a) + 'x² + ' + fmt(f.b) + 'x + ' + fmt(f.c) + ' = 0'], ['Check: its roots', back.roots.map(function (x) { return fmt(x); }).join(' , ')], ['Rule used', 'x² − (sum)x + (product) = 0, times a']]);
+  table($('outBuild'), [['Equation', eq(f.a, f.b, f.c) + ' = 0'], ['Check: its roots', back.roots.map(function (x) { return fmt(x); }).join(' , ')], ['Rule used', 'x² − (sum)x + (product) = 0, times a']]);
 };
 
 </script>
