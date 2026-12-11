@@ -35,7 +35,9 @@
   function factorForm(a, roots) {
     function term(r) { return r === 0 ? 'x' : '(x ' + (r < 0 ? '+ ' : '− ') + Math.abs(round(r, 4)) + ')'; }
     var head = a === 1 ? '' : (a === -1 ? '−' : round(a, 4) + ' ');
-    if (roots.length === 1) return head + term(roots[0]) + '²';
+    // A repeated root must be squared. Two equal roots (including the double root at 0, which used
+    // to print as "xx") went through the product branch and produced invalid text.
+    if (roots.length === 1 || (roots.length === 2 && roots[0] === roots[1])) return head + term(roots[0]) + '²';
     return head + term(roots[0]) + term(roots[1]);
   }
   function round(x, dp) { var p = Math.pow(10, dp); var r = Math.round(x * p) / p; return Object.is(r, -0) ? 0 : r; }
