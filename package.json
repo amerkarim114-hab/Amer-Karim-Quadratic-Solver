@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-quadratic-solver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Quadratic and inequality solver for Thanawiya algebra, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
