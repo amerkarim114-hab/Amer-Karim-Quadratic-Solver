@@ -4,7 +4,7 @@
   root.QuadLib = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   function fin(x) { return typeof x === 'number' && isFinite(x); }
-  function clean(x) { return Math.abs(x) < 1e-12 ? 0 : x; }
+  function clean(x) { return Object.is(x, -0) ? 0 : x; }
   function solve(a, b, c) {
     if (!fin(a) || !fin(b) || !fin(c)) return { ok: false, reason: 'a, b and c must be numbers.' };
     if (a === 0) {
@@ -43,6 +43,11 @@
   function round(x, dp) { var p = Math.pow(10, dp); var r = Math.round(x * p) / p; return Object.is(r, -0) ? 0 : r; }
   // solution set of a x^2 + b x + c  (>|>=|<|<=)  0, as a text string and intervals
   function inequality(a, b, c, op) {
+    if (!['>', '>=', '<', '<='].includes(op)) return { ok: false, reason: 'Invalid inequality operator.' };
+    if (fin(a) && fin(b) && fin(c) && a === 0 && b === 0) {
+      var holds = op === '>' ? c > 0 : op === '>=' ? c >= 0 : op === '<' ? c < 0 : c <= 0;
+      return { ok: true, text: holds ? 'all real x' : 'no real x' };
+    }
     var s = solve(a, b, c);
     if (!s.ok) return s;
     var strict = op === '>' || op === '<', wantPos = op === '>' || op === '>=';
